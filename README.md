@@ -1,5 +1,7 @@
 # Living ASCII Portrait — True-Color Edition
 
+**Live Demo (GitHub Pages):** https://rishisharma029.github.io/living-ascii-portrait-color/
+
 An interactive, full-viewport HTML5 `<canvas>` ASCII portrait renderer that preserves full RGB photographic color, golden-hour warmth, and living depth against a pure `#000000` canvas.
 
 ---
