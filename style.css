@@ -1,0 +1,215 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000000;
+  color: #e5e5e5;
+  font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#ascii-canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  background: #000000;
+  cursor: grab;
+  outline: none;
+  touch-action: none;
+}
+
+#ascii-canvas.dragging {
+  cursor: grabbing;
+}
+
+.corner-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  height: 32px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(16, 16, 20, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.9);
+  font: inherit;
+  font-size: 11px;
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+  z-index: 999;
+  transform: translateZ(0);
+  transition: opacity 0.25s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.corner-toggle.visible,
+.corner-toggle:focus-visible {
+  opacity: 0.85;
+  pointer-events: auto;
+  outline: none;
+}
+
+.corner-toggle:hover {
+  opacity: 1;
+  background: rgba(32, 32, 38, 0.98);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.corner-toggle[hidden] {
+  display: none;
+}
+
+.tuning-panel {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 276px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  padding: 16px;
+  background: rgba(12, 12, 15, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.88);
+  z-index: 1000;
+  transform: translateZ(0);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.tuning-panel[hidden] {
+  display: none;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.panel-title {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #ffffff;
+}
+
+.panel-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #d4d4d4;
+  font: inherit;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.panel-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.tone-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+
+.tone-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #a3a3a3;
+  font: inherit;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  padding: 5px 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tone-btn:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+}
+
+.tone-btn.active {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.control-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #cccccc;
+}
+
+.control-row .value {
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.control input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.control input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.control input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: 50%;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.panel-footer {
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 10px;
+  color: #888888;
+  text-align: center;
+  line-height: 1.45;
+}

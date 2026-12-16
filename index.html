@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
+  <title>Living ASCII Portrait</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="ascii-canvas" tabindex="0" aria-label="Living ASCII Portrait"></canvas>
+
+  <button id="corner-toggle" class="corner-toggle" type="button" aria-label="Open tuning panel (H)" title="Tuning panel (H)">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <line x1="4" y1="6" x2="20" y2="6" />
+      <circle cx="9" cy="6" r="2" fill="#000" />
+      <line x1="4" y1="12" x2="20" y2="12" />
+      <circle cx="15" cy="12" r="2" fill="#000" />
+      <line x1="4" y1="18" x2="20" y2="18" />
+      <circle cx="11" cy="18" r="2" fill="#000" />
+    </svg>
+    <span>H</span>
+  </button>
+
+  <aside id="tuning-panel" class="tuning-panel" hidden aria-hidden="true">
+    <div class="panel-header">
+      <span class="panel-title">ASCII TUNING</span>
+      <button id="reset-btn" type="button" class="panel-btn">Reset</button>
+    </div>
+
+    <div class="tone-row" role="group" aria-label="Color Mode">
+      <button type="button" class="tone-btn active" data-tone="photo">Photo</button>
+      <button type="button" class="tone-btn" data-tone="golden">Golden</button>
+      <button type="button" class="tone-btn" data-tone="rose">Rose</button>
+      <button type="button" class="tone-btn" data-tone="noir">Noir</button>
+    </div>
+
+    <label class="control">
+      <div class="control-row">
+        <span>Contrast</span>
+        <span class="value" id="val-contrast">1.16</span>
+      </div>
+      <input id="ctrl-contrast" type="range" min="0.50" max="2.50" step="0.05" value="1.16" />
+    </label>
+
+    <label class="control">
+      <div class="control-row">
+        <span>Brightness</span>
+        <span class="value" id="val-brightness">+0.01</span>
+      </div>
+      <input id="ctrl-brightness" type="range" min="-0.40" max="0.40" step="0.01" value="0.01" />
+    </label>
+
+    <label class="control">
+      <div class="control-row">
+        <span>Saturation</span>
+        <span class="value" id="val-saturation">1.00</span>
+      </div>
+      <input id="ctrl-saturation" type="range" min="0.00" max="2.00" step="0.05" value="1.00" />
+    </label>
+
+    <label class="control">
+      <div class="control-row">
+        <span>Darkness Threshold</span>
+        <span class="value" id="val-threshold">0.025</span>
+      </div>
+      <input id="ctrl-threshold" type="range" min="0.000" max="0.300" step="0.005" value="0.025" />
+    </label>
+
+    <label class="control">
+      <div class="control-row">
+        <span>Density (Cols)</span>
+        <span class="value" id="val-density">180</span>
+      </div>
+      <input id="ctrl-density" type="range" min="80" max="240" step="2" value="180" />
+    </label>
+
+    <label class="control">
+      <div class="control-row">
+        <span>Shimmer Speed</span>
+        <span class="value" id="val-shimmer">1.00</span>
+      </div>
+      <input id="ctrl-shimmer" type="range" min="0.00" max="2.50" step="0.05" value="1.00" />
+    </label>
+
+    <label class="control">
+      <div class="control-row">
+        <span>Aura Glow</span>
+        <span class="value" id="val-aura">0.78</span>
+      </div>
+      <input id="ctrl-aura" type="range" min="0.00" max="2.00" step="0.05" value="0.78" />
+    </label>
+
+    <label class="control">
+      <div class="control-row">
+        <span>Rim Light</span>
+        <span class="value" id="val-rim">0.45</span>
+      </div>
+      <input id="ctrl-rim" type="range" min="0.00" max="2.00" step="0.05" value="0.45" />
+    </label>
+
+    <div class="panel-footer">
+      <span>Drag: pan &middot; Wheel / Dbl-click / +/-: zoom &middot; 0: reset view &middot; R: replay &middot; H: hide</span>
+    </div>
+  </aside>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
